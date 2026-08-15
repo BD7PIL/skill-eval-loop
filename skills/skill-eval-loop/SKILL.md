@@ -44,10 +44,13 @@ description: >-
   optimizes an EXISTING skill (complex domains where from-scratch authoring cannot
   be done by a few interactions).
 - **Division with tooling**: this is the knowledge layer (how to organize the loop);
-  the execution layer uses the domain's real verifiers (compiler/LSP/runtime/
-  custom scripts). Generic eval tools (skill-up, skillgrade) are optional — the
-  core loop does NOT depend on them: fresh-agent isolated rerun requires the host's
+the execution layer uses the domain's real verifiers (compiler/LSP/runtime/
+custom scripts). Generic eval tools (skill-up, skillgrade) are optional — the
+core loop does NOT depend on them: fresh-agent isolated rerun requires the host's
   task system, which generic tools typically do not cover.
+- **Self-validation**: this meta-skill has been validated on itself —
+  `evals/self-check-2026-08-08.md` (real artifact L1 8/8 PASS + injected regressions
+  RED-verified + self-found defect fixed). The methodology applies to itself.
 
 ## Core Loop Protocol (one round per defect)
 
