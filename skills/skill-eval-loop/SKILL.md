@@ -80,7 +80,15 @@ Prepare → Test → Attribute → Fix → Regress → (converge or next round)
 
 ### Phase 2 — Attribute (orchestrator)
 
-1. **Verify artifact authenticity**: never trust the subagent's self-report —
+1. **Read the FULL subagent transcript BEFORE attributing** (mandatory, non-negotiable):
+   the agent's own EXECUTION_LOG is a self-report — attribution must be grounded in the
+   session transcript (reasoning + tool calls + intermediate decisions), not the summary
+   it wrote. Round-1 case evidence: the orchestrator attributed a defect to the wrong
+   agent because it read only the EXECUTION_LOG; the transcript showed the prior attempt
+   introduced it and the completing agent merely inherited+verified it. Read the session
+   log for: which decisions were doc-driven vs invented, where it deviated and why,
+   what it noticed but did not fix (and why not).
+2. **Verify artifact authenticity**: never trust the subagent's self-report —
    independently check with diff/grep/run output.
 2. **Three-way attribution** (see references/attribution.md):
    - **Doc defect** (rule wrong/vague/missing) → fix the doc

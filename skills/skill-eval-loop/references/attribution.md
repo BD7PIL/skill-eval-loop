@@ -83,3 +83,27 @@ version you executed; if a conflict appears, re-read the file.
   the root rule (often a template the agent copies from, not the prose rule)
 - A "fixed" rule regresses in a later round → the assertion was missing; add it
 - 3 failed attempts on one defect → stop, document attempts, consult user/oracle
+
+
+## Mandatory: full transcript reading before attribution
+
+The EXECUTION_LOG the agent writes is a **self-report** — it summarizes, omits, and
+rationalizes. Attribution must be grounded in the raw session transcript (reasoning
+traces, tool calls, intermediate decisions, what the agent read and in what order).
+
+Minimum reads before any attribution:
+1. The task prompt it actually received (verify it matches what you intended).
+2. Its first N messages: how it decomposed the task, which skill docs/references it
+   opened first (doc-driven vs memory-driven start).
+3. Every decision point where it chose an approach: was the choice derivable from the
+   skill doc, or invented? (doc defect vs execution deviation).
+4. What it NOTICED but did not fix, and its stated reason — often a doc gap.
+5. Errors it hit and how it recovered (verbatim, not summarized).
+
+Case evidence (Round 1, 2026-08): orchestrator attributed "kept deprecated VDD groups"
+to the completing agent; the transcript showed the PREVIOUS attempt introduced them and
+the completing agent verified them as "structurally complete" because the L1 assertion
+set lacked a direction-group legality check. Correct attribution: doc defect (missing
+VDD-only-clock adjudication) + assertion-set defect (orchestrator's own), NOT an
+execution error. Reading only the EXECUTION_LOG would have preserved the wrong
+attribution.
