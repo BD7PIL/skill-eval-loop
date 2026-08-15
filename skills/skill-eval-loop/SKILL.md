@@ -73,21 +73,45 @@ Prepare → Test → Attribute → Fix → Regress → (converge or next round)
 - **Isolation**: separate directory; no reading golden projects (leakage corrupts
   attribution — SkillsBench-verified).
 - **EXECUTION_LOG.md**: the subagent records every command, verbatim obstacles,
-  assumptions. Fixed sections (Steps / Obstacles / Assumptions / Status).
+assumptions. Fixed sections (Steps / Obstacles / Assumptions / Status).
 - **Subagent must NOT attribute**: it records phenomena only (verbatim error
-  text), never "the doc should say X". Attribution is the orchestrator's job
+text), never "the doc should say X". Attribution is the orchestrator's job
   (LLM self-attribution is biased — see attribution.md).
+- **Model selection = LOWER-BOUND validation (default)**: prefer a model that can
+  execute the tool chain (bridge/build/run) but does NOT do domain inference.
+  Strong models compensate for doc gaps via inference — they pass despite doc
+  defects, masking them (false-negative evals). The default eval agent should be
+  the WEAKEST model that can still drive the tool chain. Use a strong model only
+  when explicitly validating "upper bound reachable" (doc good enough for a
+  capable agent) — and treat its pass as upper-bound proof, NOT doc validation.
+  Rationale: production skills must serve the lower bound; a doc that only works
+  for strong models is a doc defect that weak-model evals expose (they fail
+  where strong models infer around gaps). Round-1 evidence: the completing
+  agent (deep, strong) verified the prior attempt's artifacts as "structurally
+  complete" — a direction-group legality gap in the assertion set let deprecated
+  VDD groups through unnoticed; a weaker model would have failed on the
+  contradiction and exposed it.
+- **Anti-overdesign**: weak-model rerun is a single action when a defect is
+  suspected ("rerun same task with a weaker model and diff transcripts"), NOT a
+  multi-model layered protocol. Do NOT build per-rule micro-probes (that is a
+  test-suite for the skill — premature until the loop closes its first round).
 
 ### Phase 2 — Attribute (orchestrator)
 
-1. **Read the FULL subagent transcript BEFORE attributing** (mandatory, non-negotiable):
-   the agent's own EXECUTION_LOG is a self-report — attribution must be grounded in the
-   session transcript (reasoning + tool calls + intermediate decisions), not the summary
-   it wrote. Round-1 case evidence: the orchestrator attributed a defect to the wrong
    agent because it read only the EXECUTION_LOG; the transcript showed the prior attempt
    introduced it and the completing agent merely inherited+verified it. Read the session
    log for: which decisions were doc-driven vs invented, where it deviated and why,
    what it noticed but did not fix (and why not).
+1b. **Adjudication-rule read check (transcript checkpoint)**: for each ADJUDICATION rule
+   in the doc (a rule that decides between valid alternatives, e.g. "VDD direction =
+   clock groups only"), verify from the transcript whether the agent READ that rule:
+   - read + did right → routing works (rule was found)
+   - NOT read + did right → inference compensation (rule exists but routing is not
+     mandatory enough — doc defect, strengthen the mandatory-read gate)
+   - read + did wrong → rule wording unclear (doc defect)
+   - NOT read + did wrong → rule missing or unreachable (doc defect)
+   This converts "silent inference compensation" into a detectable signal without any
+   extra machinery — just a targeted transcript read.
 2. **Verify artifact authenticity**: never trust the subagent's self-report —
    independently check with diff/grep/run output.
 2. **Three-way attribution** (see references/attribution.md):

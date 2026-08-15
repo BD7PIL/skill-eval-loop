@@ -107,3 +107,22 @@ set lacked a direction-group legality check. Correct attribution: doc defect (mi
 VDD-only-clock adjudication) + assertion-set defect (orchestrator's own), NOT an
 execution error. Reading only the EXECUTION_LOG would have preserved the wrong
 attribution.
+
+
+## Model strength and attribution bias
+
+The eval agent's model strength biases attribution in both directions:
+
+- **Strong models** compensate for doc gaps via domain inference — they produce
+  correct results despite doc defects, yielding FALSE NEGATIVES (defect invisible).
+  Their transcript shows the inference: look for correct decisions made WITHOUT
+  reading the relevant reference (see adjudication-rule read check in SKILL.md).
+- **Weak models** fail on doc gaps — defects surface as execution failures. But
+  they may also fail on tool-chain mechanics (bridge/build/run), mis-attributing
+  doc defects as environment issues. Read the transcript to separate "couldn't
+  operate the tool" from "couldn't derive the rule".
+
+Default eval model = the WEAKEST model that can still drive the tool chain.
+Strong models only for upper-bound validation (doc works for a capable agent).
+A doc that passes only on strong models is a doc defect — the skill must serve
+the lower bound (production reality).
