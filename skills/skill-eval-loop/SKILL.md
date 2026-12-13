@@ -1,34 +1,24 @@
 ---
 name: skill-eval-loop
 description: >-
-  Meta-skill for closed-loop validation and optimization of EXISTING Agent Skills
-  (complex domains: DSL/code/test-program generation, real compiler/runtime
-  dependencies). USE THIS whenever ANY of these appear:
+  Meta-skill: closed-loop validation & optimization of EXISTING Agent Skills
+  (complex domains, compiler/runtime dependencies). USE if ANY of:
+  - User is developing, debugging, or validating an Agent Skill itself
+  - "documented rules disagree with real tool behavior", "keeps failing after
+    reruns", "every round exposes new defects", "unsure whether an edit
+    improved the skill"
+  - Reviewing/improving a skill's docs/references/prompts; planning a dry-run
+    validation; setting up a skill's regression/evals
+  - Skill failures that look like doc defects (rules wrong/vague/missing)
+  - "skill 开发", "skill 调试", "skill 验证", "dry run", "fresh agent 重跑",
+    "回归断言", "grader", "方法学"
 
-  - User is developing, debugging, or validating an Agent Skill (not the
-    business task the skill produces — the skill itself)
-  - "the skill's documented rules disagree with real tool behavior", "the skill
-    keeps failing after reruns", "every round exposes new defects", "unsure
-    whether an edit actually improved the skill"
-  - Reviewing/improving a skill's docs, references, or prompts; planning a
-    dry-run validation of a skill; setting up regression/evals for a skill
-  - A skill fails in ways that look like doc defects (rules wrong/vague/missing)
-    rather than execution errors
-  - User mentions: "skill 开发", "skill 调试", "skill 验证", "dry run",
-    "fresh agent 重跑", "回归断言", "grader", "方法学"
-
-  Do NOT use for: the business task the skill performs (e.g. generating a test
-  program — that is the business skill's job, e.g. v93k-smartest8-dev);
-  from-scratch skill authoring (that is skill-creator).
-
-  What it does: guides the agent through dry-run round-based closure —
-  fresh-agent isolated rerun → orchestrator attribution (three-way: doc defect /
-  execution error / environment) → skill fix → defect frozen as regression
-  assertion → tiered validation (L1 static → L2 syntax → L3 build → L4 run =
-  the ONLY pass definition) — until the skill doc independently produces a
-  runnable result from a fresh agent. Complements skill-creator (authoring).
-  Methodology guide only: domain verifiers (compilers, LSP, Eclipse bridge) are
+  Loop: fresh-agent rerun → three-way attribution (doc defect / execution
+  error / environment) → skill fix → defect frozen as regression assertion →
+  tiered gates L1-L4 (L4 run = the ONLY pass definition). Domain verifiers
   injected by the consuming project.
+  Do NOT use for: the business task the skill performs; from-scratch authoring
+  (= skill-creator).
 ---
 
 # Skill Eval Loop — Meta-skill for Closed-Loop Skill Validation & Optimization
@@ -215,6 +205,9 @@ Defect → assertion extraction patterns:
 - `references/assertions.md` — assertion pattern library (defect → assert)
 - `references/case_study_wlg5144.md` — first application case (R1-R6, incl. the
   fake-closure lesson)
+- `references/process_gates.md` — three process gates (吸收验收标准 / 线缆形状契约门 /
+  结论落地三同步), ported from the WLG5144_dev AGENTS.md 2026-12-14; applies to any
+  project's knowledge-landing and test-derivation reviews (dates + 反面教材 included)
 
 ## Implementation Scope
 
